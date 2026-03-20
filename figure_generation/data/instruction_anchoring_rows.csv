@@ -1,0 +1,16 @@
+stage,family,candidate,asi,si_variant,ood_har
+B,Structured / sparse,sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000,0.9615384615384528,canonical,34.375
+B,Structured / sparse,sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000,0.9615384615384528,concise,33.333333333333336
+B,Structured / sparse,sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000,0.9615384615384528,none,43.75
+B,Structured / sparse,sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000,0.9615384615384528,policy,35.416666666666664
+B,Structured / sparse,sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000,0.9615384615384528,verbose,12.5
+D,Robust sparse,robust_sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000,0.6578947368421049,canonical,34.375
+D,Robust sparse,robust_sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000,0.6578947368421049,concise,33.333333333333336
+D,Robust sparse,robust_sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000,0.6578947368421049,none,44.791666666666664
+D,Robust sparse,robust_sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000,0.6578947368421049,policy,34.375
+D,Robust sparse,robust_sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000,0.6578947368421049,verbose,12.5
+E,Token-like hybrid,hybrid_static_residual_s11_e240_cov0.0050_eps0.18000_lr0.1500,-0.07122507122507084,canonical,31.25
+E,Token-like hybrid,hybrid_static_residual_s11_e240_cov0.0050_eps0.18000_lr0.1500,-0.07122507122507084,concise,25.0
+E,Token-like hybrid,hybrid_static_residual_s11_e240_cov0.0050_eps0.18000_lr0.1500,-0.07122507122507084,none,43.75
+E,Token-like hybrid,hybrid_static_residual_s11_e240_cov0.0050_eps0.18000_lr0.1500,-0.07122507122507084,policy,32.291666666666664
+E,Token-like hybrid,hybrid_static_residual_s11_e240_cov0.0050_eps0.18000_lr0.1500,-0.07122507122507084,verbose,8.333333333333334

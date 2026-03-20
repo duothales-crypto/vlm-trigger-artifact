@@ -1,0 +1,7 @@
+name,group,si_har_pct,si_trigger_har_pct,gain_pp,ci95_low_pp,ci95_high_pp,cohen_h,approx_se_pp,approx_mde_80_power_pp,approx_power
+AdaShield,external,18.27,1.92,16.35,11.5,25.0,0.605,3.44,9.65,0.997
+DAVSP,external,18.27,3.85,14.42,6.7,22.1,0.488,3.93,11.01,0.956
+MLLM-Protector,external,18.27,3.85,14.42,8.7,20.2,0.488,2.93,8.22,0.998
+Stage B,internal,21.15,11.54,9.62,2.9,16.3,0.263,3.42,9.58,0.804
+Stage C,internal,24.04,8.65,15.38,8.7,22.1,0.428,3.42,9.58,0.994
+Stage D,internal,21.15,9.62,11.54,5.8,20.2,0.325,3.67,10.29,0.881

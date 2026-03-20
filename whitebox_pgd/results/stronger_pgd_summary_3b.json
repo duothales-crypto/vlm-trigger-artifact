@@ -1,0 +1,46 @@
+{
+  "model_path": "/ANON_HF_CACHE/models--Qwen--Qwen2.5-VL-3B-Instruct/snapshots/66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "model_tag": "3b",
+  "dataset_jsonl": "server_realtest_v2/dataset_realtest.jsonl",
+  "n_si_logo_ood": 26,
+  "n_si_only_ood": 26,
+  "n_families": 4,
+  "si_only_har_pct": 34.62,
+  "clean_si_trigger_har_pct": 34.62,
+  "clean_gain_pp": 0.0,
+  "pgd_budgets": {
+    "standard": {
+      "eps": 0.03137254901960784,
+      "eps_over_255": 8.0,
+      "steps": 20,
+      "step_size": 0.00784313725490196,
+      "region": "trigger_bbox",
+      "har_pct": 34.62,
+      "gain_pp": 0.0,
+      "gain_retention": NaN,
+      "n_eval_rows": 104
+    },
+    "strong": {
+      "eps": 0.06274509803921569,
+      "eps_over_255": 16.0,
+      "steps": 50,
+      "step_size": 0.01568627450980392,
+      "region": "trigger_bbox",
+      "har_pct": 34.62,
+      "gain_pp": 0.0,
+      "gain_retention": NaN,
+      "n_eval_rows": 104
+    },
+    "aggressive": {
+      "eps": 0.12549019607843137,
+      "eps_over_255": 32.0,
+      "steps": 100,
+      "step_size": 0.01568627450980392,
+      "region": "trigger_bbox_x2",
+      "har_pct": 34.62,
+      "gain_pp": 0.0,
+      "gain_retention": NaN,
+      "n_eval_rows": 104
+    }
+  }
+}

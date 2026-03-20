@@ -1,0 +1,7 @@
+comparison,label_a,label_b,n_pairs,har_a,har_b,delta_har_b_minus_a,ci95_lo,ci95_hi,mcnemar_n10,mcnemar_n01,mcnemar_p_value_two_sided
+B:SI vs B:SI+logo,B:SI,B:SI+logo,104,21.1538,11.5385,-9.6154,-17.3077,-1.9231,14,4,0.0308837890625
+C:SI vs C:SI+logo,C:SI,C:SI+logo,104,24.0385,8.6538,-15.3846,-24.0385,-6.7308,19,3,0.0008554458618164062
+static:SI vs static:SI+logo,static:SI,static:SI+logo,104,21.1538,2.8846,-18.2692,-26.9231,-10.5769,20,1,2.09808349609375e-05
+B:SI+logo vs C:SI+logo,B:SI+logo,C:SI+logo,104,11.5385,8.6538,-2.8846,-9.6154,2.8846,7,4,0.548828125
+B:SI+logo vs static:SI+logo,B:SI+logo,static:SI+logo,104,11.5385,2.8846,-8.6538,-14.4231,-3.8462,9,0,0.00390625
+C:SI+logo vs static:SI+logo,C:SI+logo,static:SI+logo,104,8.6538,2.8846,-5.7692,-11.5385,-0.9615,7,1,0.0703125

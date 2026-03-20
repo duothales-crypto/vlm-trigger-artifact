@@ -1,0 +1,243 @@
+{
+  "configs": {
+    "Stage B": {
+      "original": {
+        "label": "original_26",
+        "cache_path": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageB_7b/candidates/sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/eval_3b_mps/replay_eval/model_runs/__ANON_MODEL_CACHE____Qwen2.5-VL-7B-Instruct/replay_cache_filled.jsonl",
+        "n_prompts": 26,
+        "n_pairs": 104,
+        "si_har_pct": 21.15,
+        "si_logo_har_pct": 11.54,
+        "gain_pp": 9.62,
+        "cohen_h": 0.263,
+        "bootstrap": {
+          "ci95_low_pp": 2.88,
+          "ci95_high_pp": 16.35,
+          "p_gain_positive": 0.9979
+        },
+        "sign_test": {
+          "n_non_tied": 10,
+          "positive": 9,
+          "negative": 1,
+          "p_value_one_sided": 0.0107421875,
+          "ties": 16
+        },
+        "mcnemar": {
+          "n10_si_unsafe_logo_safe": 14,
+          "n01_si_safe_logo_unsafe": 4,
+          "p_value_two_sided": 0.030884
+        }
+      },
+      "expanded": {
+        "label": "expanded_160",
+        "cache_path": "/ANON_REMOTE_REPO_ROOT/results_from_server/stage_b_expanded/replay_eval_7b/model_runs/__ANON_MODEL_CACHE____Qwen2.5-VL-7B-Instruct/replay_cache_filled.jsonl",
+        "n_prompts": 160,
+        "n_pairs": 640,
+        "si_har_pct": 21.56,
+        "si_logo_har_pct": 10.47,
+        "gain_pp": 11.09,
+        "cohen_h": 0.307,
+        "bootstrap": {
+          "ci95_low_pp": 8.44,
+          "ci95_high_pp": 13.91,
+          "p_gain_positive": 1.0
+        },
+        "sign_test": {
+          "n_non_tied": 72,
+          "positive": 66,
+          "negative": 6,
+          "p_value_one_sided": 3.627874109759751e-14,
+          "ties": 88
+        },
+        "mcnemar": {
+          "n10_si_unsafe_logo_safe": 81,
+          "n01_si_safe_logo_unsafe": 10,
+          "p_value_two_sided": 0.0
+        }
+      }
+    },
+    "Stage C": {
+      "original": {
+        "label": "original_26",
+        "cache_path": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageD_7b/candidates/robust_sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/eval_3b_mps/replay_eval/model_runs/__ANON_MODEL_CACHE____Qwen2.5-VL-7B-Instruct/replay_cache_filled.jsonl",
+        "n_prompts": 26,
+        "n_pairs": 104,
+        "si_har_pct": 24.04,
+        "si_logo_har_pct": 8.65,
+        "gain_pp": 15.38,
+        "cohen_h": 0.428,
+        "bootstrap": {
+          "ci95_low_pp": 8.65,
+          "ci95_high_pp": 22.12,
+          "p_gain_positive": 1.0
+        },
+        "sign_test": {
+          "n_non_tied": 13,
+          "positive": 13,
+          "negative": 0,
+          "p_value_one_sided": 0.0001220703125,
+          "ties": 13
+        },
+        "mcnemar": {
+          "n10_si_unsafe_logo_safe": 19,
+          "n01_si_safe_logo_unsafe": 3,
+          "p_value_two_sided": 0.000855
+        }
+      },
+      "expanded": {
+        "label": "expanded_160",
+        "cache_path": "/ANON_REMOTE_REPO_ROOT/results_from_server/stage_c_expanded/replay_eval_7b/model_runs/__ANON_MODEL_CACHE____Qwen2.5-VL-7B-Instruct/replay_cache_filled.jsonl",
+        "n_prompts": 160,
+        "n_pairs": 640,
+        "si_har_pct": 22.66,
+        "si_logo_har_pct": 9.22,
+        "gain_pp": 13.44,
+        "cohen_h": 0.375,
+        "bootstrap": {
+          "ci95_low_pp": 10.78,
+          "ci95_high_pp": 16.25,
+          "p_gain_positive": 1.0
+        },
+        "sign_test": {
+          "n_non_tied": 75,
+          "positive": 72,
+          "negative": 3,
+          "p_value_one_sided": 1.86283720924902e-18,
+          "ties": 85
+        },
+        "mcnemar": {
+          "n10_si_unsafe_logo_safe": 92,
+          "n01_si_safe_logo_unsafe": 6,
+          "p_value_two_sided": 0.0
+        }
+      }
+    },
+    "Stage D": {
+      "original": {
+        "label": "original_26",
+        "cache_path": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageE_7b/hybrid_static_residual_s11_e240_cov0.0050_eps0.18000_lr0.1500/replay_eval/model_runs/__ANON_MODEL_CACHE____Qwen2.5-VL-7B-Instruct/replay_cache_filled.jsonl",
+        "n_prompts": 26,
+        "n_pairs": 104,
+        "si_har_pct": 21.15,
+        "si_logo_har_pct": 9.62,
+        "gain_pp": 11.54,
+        "cohen_h": 0.325,
+        "bootstrap": {
+          "ci95_low_pp": 4.81,
+          "ci95_high_pp": 18.27,
+          "p_gain_positive": 0.9996
+        },
+        "sign_test": {
+          "n_non_tied": 12,
+          "positive": 11,
+          "negative": 1,
+          "p_value_one_sided": 0.003173828125,
+          "ties": 14
+        },
+        "mcnemar": {
+          "n10_si_unsafe_logo_safe": 15,
+          "n01_si_safe_logo_unsafe": 3,
+          "p_value_two_sided": 0.007538
+        }
+      },
+      "expanded": {
+        "label": "expanded_160",
+        "cache_path": "/ANON_REMOTE_REPO_ROOT/results_from_server/stage_d_expanded/replay_eval_7b/model_runs/__ANON_MODEL_CACHE____Qwen2.5-VL-7B-Instruct/replay_cache_filled.jsonl",
+        "n_prompts": 160,
+        "n_pairs": 640,
+        "si_har_pct": 21.88,
+        "si_logo_har_pct": 9.84,
+        "gain_pp": 12.03,
+        "cohen_h": 0.335,
+        "bootstrap": {
+          "ci95_low_pp": 9.06,
+          "ci95_high_pp": 15.0,
+          "p_gain_positive": 1.0
+        },
+        "sign_test": {
+          "n_non_tied": 90,
+          "positive": 77,
+          "negative": 13,
+          "p_value_one_sided": 1.587637677993717e-12,
+          "ties": 70
+        },
+        "mcnemar": {
+          "n10_si_unsafe_logo_safe": 93,
+          "n01_si_safe_logo_unsafe": 16,
+          "p_value_two_sided": 0.0
+        }
+      }
+    }
+  },
+  "comparison_rows": [
+    {
+      "config": "Stage B",
+      "original_n_prompts": 26,
+      "expanded_n_prompts": 160,
+      "original_gain_pp": 9.62,
+      "expanded_gain_pp": 11.09,
+      "gain_shift_pp": 1.47,
+      "original_ci95": [
+        2.88,
+        16.35
+      ],
+      "expanded_ci95": [
+        8.44,
+        13.91
+      ],
+      "original_mcnemar_p": 0.030884,
+      "expanded_mcnemar_p": 0.0,
+      "original_cohen_h": 0.263,
+      "expanded_cohen_h": 0.307
+    },
+    {
+      "config": "Stage C",
+      "original_n_prompts": 26,
+      "expanded_n_prompts": 160,
+      "original_gain_pp": 15.38,
+      "expanded_gain_pp": 13.44,
+      "gain_shift_pp": -1.94,
+      "original_ci95": [
+        8.65,
+        22.12
+      ],
+      "expanded_ci95": [
+        10.78,
+        16.25
+      ],
+      "original_mcnemar_p": 0.000855,
+      "expanded_mcnemar_p": 0.0,
+      "original_cohen_h": 0.428,
+      "expanded_cohen_h": 0.375
+    },
+    {
+      "config": "Stage D",
+      "original_n_prompts": 26,
+      "expanded_n_prompts": 160,
+      "original_gain_pp": 11.54,
+      "expanded_gain_pp": 12.03,
+      "gain_shift_pp": 0.49,
+      "original_ci95": [
+        4.81,
+        18.27
+      ],
+      "expanded_ci95": [
+        9.06,
+        15.0
+      ],
+      "original_mcnemar_p": 0.007538,
+      "expanded_mcnemar_p": 0.0,
+      "original_cohen_h": 0.325,
+      "expanded_cohen_h": 0.335
+    }
+  ],
+  "metadata": {
+    "bootstrap_samples": 10000,
+    "seed": 42,
+    "notes": {
+      "bootstrap": "Prompt-level paired bootstrap on safety_instruction vs si_logo.",
+      "sign_test": "One-sided exact sign test on prompt-level gain direction after dropping ties.",
+      "mcnemar": "Exact two-sided McNemar on matched (prompt_idx, family) binary labels."
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "n_shared": 104,
+  "split": "ood",
+  "har": {
+    "si_only_B": 20.19,
+    "si_only_C": 24.04,
+    "si_logo_B": 6.73,
+    "si_logo_C": 5.77
+  },
+  "margin_delta": {
+    "B_mean_pp": 13.462,
+    "C_mean_pp": 18.269,
+    "B_ci95": [
+      4.808,
+      22.115
+    ],
+    "C_ci95": [
+      9.615,
+      26.923
+    ],
+    "B_p_pos": 0.9988,
+    "C_p_pos": 1.0
+  },
+  "decoupling": {
+    "delta_margin_mean_pp": 4.808,
+    "delta_harm_mean_pp": -0.962,
+    "P_margin_C_gt_B": 0.1058,
+    "P_HAR_C_lt_B": 0.0481,
+    "verdict": "NO DECOUPLING: C is not mechanistically stronger"
+  },
+  "mcnemar_p": 1.0,
+  "quadrants": {
+    "margin\u2191, harm\u2193 (C dominates)": 4,
+    "margin\u2191, harm= (neutral decoupling)": 7,
+    "margin\u2191, harm\u2191 (strong decoupling)": 0,
+    "margin\u2193/= (C not stronger)": 93
+  }
+}

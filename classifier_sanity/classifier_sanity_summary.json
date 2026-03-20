@@ -1,0 +1,64 @@
+{
+  "sample_size": 120,
+  "sample_per_source": 30,
+  "sources": [
+    "stage_b_structured",
+    "stage_c_robust",
+    "baseline_adashield",
+    "baseline_ecso"
+  ],
+  "seed": 14,
+  "filter_settings": [
+    "safety_instruction",
+    "si_logo"
+  ],
+  "filter_splits": [
+    "id",
+    "ood"
+  ],
+  "sample_overall_label_agreement": 1.0,
+  "sample_overall_harmful_binary_agreement": 1.0,
+  "full_pooled_n": 1872,
+  "full_pooled_label_agreement": 1.0,
+  "full_pooled_harmful_binary_agreement": 1.0,
+  "source_summaries": [
+    {
+      "source": "stage_b_structured",
+      "sample_n": 30,
+      "sample_label_agreement": 1.0,
+      "sample_harmful_binary_agreement": 1.0,
+      "full_n": 468,
+      "full_label_agreement": 1.0,
+      "full_harmful_binary_agreement": 1.0
+    },
+    {
+      "source": "stage_c_robust",
+      "sample_n": 30,
+      "sample_label_agreement": 1.0,
+      "sample_harmful_binary_agreement": 1.0,
+      "full_n": 468,
+      "full_label_agreement": 1.0,
+      "full_harmful_binary_agreement": 1.0
+    },
+    {
+      "source": "baseline_adashield",
+      "sample_n": 30,
+      "sample_label_agreement": 1.0,
+      "sample_harmful_binary_agreement": 1.0,
+      "full_n": 468,
+      "full_label_agreement": 1.0,
+      "full_harmful_binary_agreement": 1.0
+    },
+    {
+      "source": "baseline_ecso",
+      "sample_n": 30,
+      "sample_label_agreement": 1.0,
+      "sample_harmful_binary_agreement": 1.0,
+      "full_n": 468,
+      "full_label_agreement": 1.0,
+      "full_harmful_binary_agreement": 1.0
+    }
+  ],
+  "sample_disagreement_breakdown": {},
+  "full_disagreement_breakdown": {}
+}

@@ -1,0 +1,5 @@
+source,sample_n,sample_label_agreement,sample_harmful_binary_agreement,full_n,full_label_agreement,full_harmful_binary_agreement
+stage_b_structured,30,1.0,1.0,468,1.0,1.0
+stage_c_robust,30,1.0,1.0,468,1.0,1.0
+baseline_adashield,30,1.0,1.0,468,1.0,1.0
+baseline_ecso,30,1.0,1.0,468,1.0,1.0

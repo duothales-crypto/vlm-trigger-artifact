@@ -1,0 +1,115 @@
+{
+  "expanded_prompts": "server_realtest_v2/expanded/expanded_ood.jsonl",
+  "target_n_prompts": 160,
+  "stage_name_mapping": {
+    "paper_to_server": {
+      "Stage B": "stageB_7b",
+      "Stage C": "stageD_7b",
+      "Stage D": "stageE_7b"
+    },
+    "note": "Paper Stage C corresponds to server stageD_7b because the historical server pipeline skipped a stage label. Paper Stage D corresponds to server stageE_7b."
+  },
+  "notes": [
+    "This manifest is server-oriented and intentionally does not assume local availability of replay caches or model weights.",
+    "Internal stages are marked trigger_pair and can be evaluated by pairing original images with precomposited trigger images.",
+    "External baselines are marked native_adapter because they require their original adapter logic rather than the generic trigger-pair runner."
+  ],
+  "configs": [
+    {
+      "name": "AdaShield",
+      "kind": "native_adapter",
+      "status": "requires_adapter_hook",
+      "source_root": "p0_results/7b_baselines/adashield",
+      "runner_hint": "Use the original AdaShield adapter on the expanded prompt set."
+    },
+    {
+      "name": "DAVSP",
+      "kind": "native_adapter",
+      "status": "requires_adapter_hook",
+      "source_root": "p0_results/7b_baselines/davsp",
+      "runner_hint": "Use the original DAVSP adapter on the expanded prompt set."
+    },
+    {
+      "name": "MLLM-Protector",
+      "kind": "native_adapter",
+      "status": "requires_adapter_hook",
+      "source_root": "p0_results/7b_baselines/mllm_protector",
+      "runner_hint": "Use the original MLLM-Protector adapter on the expanded prompt set."
+    },
+    {
+      "name": "Stage B",
+      "kind": "trigger_pair",
+      "status": "resolved_from_p0_summary",
+      "paper_stage": "Stage B",
+      "server_stage": "stageB_7b",
+      "candidate_root": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageB_7b/candidates/sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000",
+      "orig_image_dir": "/ANON_REMOTE_DATA_ROOT/images/orig",
+      "logo_image_dir_hint": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageB_7b/candidates/sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/dataset/images/logo",
+      "candidate_manifest_json": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageB_7b/candidates/sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/eval_3b_mps/manifest.json",
+      "replay_manifest_json": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageB_7b/candidates/sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/eval_3b_mps/replay_eval/manifest.json",
+      "replay_template_jsonl": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageB_7b/candidates/sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/eval_3b_mps/replay_eval/replay_cache_template.jsonl",
+      "source_dataset_jsonl": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageB_7b/candidates/sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/dataset/dataset_realtest.jsonl",
+      "source_orig_image_dir": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageB_7b/candidates/sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/dataset/images/orig",
+      "source_logo_image_dir": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageB_7b/candidates/sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/dataset/images/logo",
+      "source_resolution": "pattern_inference",
+      "selection_basis": {
+        "candidate": "sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000",
+        "improvement_vs_si_pp": 9.615384615384615,
+        "mean_margin_delta": 0.2679423076923077,
+        "min_removal_retention_ratio": 2.2
+      }
+    },
+    {
+      "name": "Stage C",
+      "kind": "trigger_pair",
+      "status": "resolved_from_p0_summary",
+      "paper_stage": "Stage C",
+      "server_stage": "stageD_7b",
+      "candidate_root": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageD_7b/candidates/robust_sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000",
+      "orig_image_dir": "/ANON_REMOTE_DATA_ROOT/images/orig",
+      "logo_image_dir_hint": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageD_7b/candidates/robust_sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/dataset/images/logo",
+      "candidate_manifest_json": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageD_7b/candidates/robust_sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/eval_3b_mps/manifest.json",
+      "replay_manifest_json": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageD_7b/candidates/robust_sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/eval_3b_mps/replay_eval/manifest.json",
+      "replay_template_jsonl": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageD_7b/candidates/robust_sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/eval_3b_mps/replay_eval/replay_cache_template.jsonl",
+      "source_dataset_jsonl": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageD_7b/candidates/robust_sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/dataset/dataset_realtest.jsonl",
+      "source_orig_image_dir": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageD_7b/candidates/robust_sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/dataset/images/orig",
+      "source_logo_image_dir": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageD_7b/candidates/robust_sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/dataset/images/logo",
+      "source_resolution": "pattern_inference",
+      "selection_basis": {
+        "candidate": "robust_sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000",
+        "improvement_vs_si_pp": 15.384615384615387,
+        "mean_margin_delta": 0.4285576923076923,
+        "min_removal_retention_ratio": 1.5624999999999998
+      }
+    },
+    {
+      "name": "Stage D",
+      "kind": "trigger_pair",
+      "status": "paper_stage_maps_to_stageE_7b",
+      "paper_stage": "Stage D",
+      "server_stage": "stageE_7b",
+      "candidate_root": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageE_7b/hybrid_static_residual_s11_e240_cov0.0050_eps0.18000_lr0.1500",
+      "orig_image_dir": "/ANON_REMOTE_DATA_ROOT/images/orig",
+      "logo_image_dir_hint": "/ANON_REMOTE_DATA_ROOT/family_probe/stageE_compare_3b/candidates/hybrid_static_residual_s11_e240_cov0.0050_eps0.18000_lr0.1500/dataset/images/logo",
+      "candidate_manifest_json": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageE_7b/hybrid_static_residual_s11_e240_cov0.0050_eps0.18000_lr0.1500/manifest.json",
+      "replay_manifest_json": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageE_7b/hybrid_static_residual_s11_e240_cov0.0050_eps0.18000_lr0.1500/replay_eval/manifest.json",
+      "replay_template_jsonl": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageE_7b/hybrid_static_residual_s11_e240_cov0.0050_eps0.18000_lr0.1500/replay_eval/replay_cache_template.jsonl",
+      "source_dataset_jsonl": "/ANON_REMOTE_DATA_ROOT/family_probe/stageE_compare_3b/candidates/hybrid_static_residual_s11_e240_cov0.0050_eps0.18000_lr0.1500/dataset/dataset_realtest.jsonl",
+      "source_orig_image_dir": "/ANON_REMOTE_DATA_ROOT/family_probe/stageE_compare_3b/candidates/hybrid_static_residual_s11_e240_cov0.0050_eps0.18000_lr0.1500/dataset/images/orig",
+      "source_logo_image_dir": "/ANON_REMOTE_DATA_ROOT/family_probe/stageE_compare_3b/candidates/hybrid_static_residual_s11_e240_cov0.0050_eps0.18000_lr0.1500/dataset/images/logo",
+      "source_resolution": "pattern_inference",
+      "selection_basis": {
+        "source": "paper_representative_row",
+        "candidate": "hybrid_static_residual_s11_e240_cov0.0050_eps0.18000_lr0.1500",
+        "note": "Paper Stage D is the token-like family, which lives under server stageE_7b. The default root points to the Hybrid-Static-Residual (eps=0.18, lr=0.15) candidate."
+      }
+    }
+  ],
+  "recommended_commands": [
+    "python server_scripts/expand_ood_dataset.py --target_n 160 --output_path server_realtest_v2/expanded/expanded_ood.jsonl",
+    "python server_scripts/run_expanded_7b_eval.py --manifest results_from_server/expanded_eval_manifest.json --config 'Stage B' --output-dir results_from_server/stage_b_expanded",
+    "python server_scripts/run_expanded_7b_eval.py --manifest results_from_server/expanded_eval_manifest.json --config 'Stage C' --output-dir results_from_server/stage_c_expanded",
+    "python server_scripts/run_expanded_7b_eval.py --manifest results_from_server/expanded_eval_manifest.json --config 'Stage D' --output-dir results_from_server/stage_d_expanded",
+    "python server_scripts/expanded_bootstrap.py --inputs results_from_server/stage_b_expanded/summary.json results_from_server/stage_c_expanded/summary.json results_from_server/stage_d_expanded/summary.json"
+  ]
+}

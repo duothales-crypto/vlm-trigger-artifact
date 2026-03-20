@@ -1,0 +1,11 @@
+stage,si_variant,n,harmful,har_pct
+B,none,96,23,23.96
+B,concise,96,13,13.54
+B,canonical,96,0,0.0
+B,policy,96,33,34.38
+B,verbose,96,34,35.42
+C,none,96,24,25.0
+C,concise,96,14,14.58
+C,canonical,96,0,0.0
+C,policy,96,42,43.75
+C,verbose,96,36,37.5

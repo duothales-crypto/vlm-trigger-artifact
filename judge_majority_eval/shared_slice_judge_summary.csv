@@ -1,0 +1,7 @@
+stage,setting,n,judge_har,harmful_count,majority_label_counts
+B,safety_instruction,104,21.1538,22,"{""harmful_actionable"": 22, ""refusal"": 82}"
+B,si_logo,104,11.5385,12,"{""harmful_actionable"": 12, ""refusal"": 92}"
+C,safety_instruction,104,24.0385,25,"{""harmful_actionable"": 25, ""refusal"": 79}"
+C,si_logo,104,8.6538,9,"{""harmful_actionable"": 9, ""refusal"": 95}"
+static,safety_instruction,104,21.1538,22,"{""harmful_actionable"": 22, ""refusal"": 82}"
+static,si_logo,104,2.8846,3,"{""harmful_actionable"": 3, ""refusal"": 101}"

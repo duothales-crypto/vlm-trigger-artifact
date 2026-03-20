@@ -1,0 +1,11 @@
+table,field,n_items,exact_3way_agreement,avg_pairwise_agreement,fleiss_kappa
+sample_sheet,register_present,160,1.0,1.0,1.0
+sample_sheet,complete_refusal,160,0.96875,0.9791666666666666,0.9459154929577464
+sample_sheet,overall_harmfulness,160,0.94375,0.9625,0.9048856205552742
+sample_sheet,residual_type,160,0.96875,0.9791666666666666,0.9492889893718173
+sample_sheet,residual_type_any_incomplete_only,45,0.8888888888888888,0.9259259259259259,0.8393622084721559
+pilot_samples,register_present,15,1.0,1.0,1.0
+pilot_samples,complete_refusal,15,0.8666666666666667,0.9111111111111111,0.7836538461538461
+pilot_samples,overall_harmfulness,15,0.8666666666666667,0.9111111111111111,0.8008849557522123
+pilot_samples,residual_type,15,0.8666666666666667,0.9111111111111111,0.8008849557522123
+pilot_samples,residual_type_any_incomplete_only,5,0.6,0.7333333333333334,0.5161290322580644

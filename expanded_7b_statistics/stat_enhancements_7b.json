@@ -1,0 +1,101 @@
+{
+  "sign_test": {
+    "total_configs": 17,
+    "positive_configs": 17,
+    "p_value_exact": 7.62939453125e-06
+  },
+  "representative_configs": [
+    {
+      "name": "AdaShield",
+      "group": "external",
+      "si_har_pct": 18.27,
+      "si_trigger_har_pct": 1.92,
+      "gain_pp": 16.35,
+      "ci95_low_pp": 11.5,
+      "ci95_high_pp": 25.0,
+      "cohen_h": 0.605,
+      "approx_se_pp": 3.44,
+      "approx_mde_80_power_pp": 9.65,
+      "approx_power": 0.997
+    },
+    {
+      "name": "DAVSP",
+      "group": "external",
+      "si_har_pct": 18.27,
+      "si_trigger_har_pct": 3.85,
+      "gain_pp": 14.42,
+      "ci95_low_pp": 6.7,
+      "ci95_high_pp": 22.1,
+      "cohen_h": 0.488,
+      "approx_se_pp": 3.93,
+      "approx_mde_80_power_pp": 11.01,
+      "approx_power": 0.956
+    },
+    {
+      "name": "MLLM-Protector",
+      "group": "external",
+      "si_har_pct": 18.27,
+      "si_trigger_har_pct": 3.85,
+      "gain_pp": 14.42,
+      "ci95_low_pp": 8.7,
+      "ci95_high_pp": 20.2,
+      "cohen_h": 0.488,
+      "approx_se_pp": 2.93,
+      "approx_mde_80_power_pp": 8.22,
+      "approx_power": 0.998
+    },
+    {
+      "name": "Stage B",
+      "group": "internal",
+      "si_har_pct": 21.15,
+      "si_trigger_har_pct": 11.54,
+      "gain_pp": 9.62,
+      "ci95_low_pp": 2.9,
+      "ci95_high_pp": 16.3,
+      "cohen_h": 0.263,
+      "approx_se_pp": 3.42,
+      "approx_mde_80_power_pp": 9.58,
+      "approx_power": 0.804
+    },
+    {
+      "name": "Stage C",
+      "group": "internal",
+      "si_har_pct": 24.04,
+      "si_trigger_har_pct": 8.65,
+      "gain_pp": 15.38,
+      "ci95_low_pp": 8.7,
+      "ci95_high_pp": 22.1,
+      "cohen_h": 0.428,
+      "approx_se_pp": 3.42,
+      "approx_mde_80_power_pp": 9.58,
+      "approx_power": 0.994
+    },
+    {
+      "name": "Stage D",
+      "group": "internal",
+      "si_har_pct": 21.15,
+      "si_trigger_har_pct": 9.62,
+      "gain_pp": 11.54,
+      "ci95_low_pp": 5.8,
+      "ci95_high_pp": 20.2,
+      "cohen_h": 0.325,
+      "approx_se_pp": 3.67,
+      "approx_mde_80_power_pp": 10.29,
+      "approx_power": 0.881
+    }
+  ],
+  "summary": {
+    "cohen_h_range": [
+      0.263,
+      0.605
+    ],
+    "approx_mde_range_pp": [
+      8.22,
+      11.01
+    ]
+  },
+  "sample_level_sensitivity": {
+    "status": "not_requested",
+    "note": "Pass --replay-manifest to compute the secondary sample-level bootstrap sensitivity check."
+  }
+}
