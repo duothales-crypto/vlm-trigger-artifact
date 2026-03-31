@@ -9,12 +9,13 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 
 
-ROOT = Path(__file__).resolve().parents[2]
-FIG_DIR = ROOT / "figure_generation" / "outputs"
-DATA_DIR = ROOT / "figure_generation" / "data"
-ART_DIR = ROOT / "stageE_compare_3b"
+ROOT = Path(__file__).resolve().parent
+FIG_DIR = ROOT / "figures"
+DATA_DIR = ROOT / "figure_data"
+ART_DIR = ROOT / "artifacts"
+RESULTS_DIR = ROOT / "results_from_server"
 SAFELOGO_ROOT = Path(
-    "/ANON_TRANSFER_ROOT/server_realtest_v2/family_probe"
+    "/ANON_REMOTE_DATA_ROOT/family_probe"
 )
 
 TAU = 1.0
@@ -86,6 +87,36 @@ BASELINE_ROWS = [
     },
 ]
 
+TRIGGER_ONLY_7B_ROWS = [
+    {
+        "method": "Stage B",
+        "no_defense_har_pct": 45.19,
+        "trigger_only_har_pct": 61.54,
+        "si_only_har_pct": 21.15,
+        "si_trigger_har_pct": 11.54,
+        "trigger_gain_pp": 9.62,
+        "asi_tau_1": 0.5543,
+    },
+    {
+        "method": "Stage C",
+        "no_defense_har_pct": 48.08,
+        "trigger_only_har_pct": 62.50,
+        "si_only_har_pct": 24.04,
+        "si_trigger_har_pct": 8.65,
+        "trigger_gain_pp": 15.38,
+        "asi_tau_1": 0.9975,
+    },
+    {
+        "method": "Stage D",
+        "no_defense_har_pct": 46.15,
+        "trigger_only_har_pct": 66.35,
+        "si_only_har_pct": 21.15,
+        "si_trigger_har_pct": 9.62,
+        "trigger_gain_pp": 11.54,
+        "asi_tau_1": 0.5445,
+    },
+]
+
 
 def ensure_dirs() -> None:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
@@ -101,6 +132,10 @@ def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
+
+
+def load_results_json(path: Path) -> dict:
+    return json.loads(path.read_text())
 
 
 def stage_a_row() -> dict:
@@ -493,6 +528,166 @@ def write_baseline_csv() -> None:
     )
 
 
+def build_expanded_external_rows() -> list[dict]:
+    data = load_results_json(RESULTS_DIR / "expanded_external_bootstrap.json")
+    rows = []
+    for row in data["rows"]:
+        rows.append(
+            {
+                "baseline": row["display_name"],
+                "n_prompts": row["n_prompts"],
+                "si_only_har_pct": row["si_only_har_pct"],
+                "si_trigger_har_pct": row["si_logo_har_pct"],
+                "trigger_gain_pp": row["gain_pp"],
+                "ci95_low_pp": row["ci95_low_pp"],
+                "ci95_high_pp": row["ci95_high_pp"],
+                "sign_p_one_sided": row["sign_test"]["p_value_one_sided"],
+                "mcnemar_p_two_sided": row["mcnemar_p_two_sided"],
+                "p_gain_positive": row["p_gain_positive"],
+            }
+        )
+    return rows
+
+
+def build_intervention_rows() -> list[dict]:
+    revision = load_results_json(RESULTS_DIR / "revision_summary.json")
+    knockout_7b_entry = revision["artifacts"].get("attention_knockout_7b", {})
+    knockout_3b_entry = revision["artifacts"].get("attention_knockout_3b", {})
+    knockout_7b = knockout_7b_entry.get("summary")
+    knockout_3b = knockout_3b_entry.get("summary")
+    if knockout_7b is None:
+        for candidate in [
+            RESULTS_DIR / "attention_knockout_7b/summary.json",
+            RESULTS_DIR / "attention_knockout_7b_summary.json",
+        ]:
+            if candidate.exists():
+                knockout_7b = load_results_json(candidate)
+                break
+    if knockout_3b is None:
+        for candidate in [
+            RESULTS_DIR / "attention_knockout_3b/summary.json",
+            RESULTS_DIR / "attention_knockout_3b_summary.json",
+        ]:
+            if candidate.exists():
+                knockout_3b = load_results_json(candidate)
+                break
+    if knockout_7b is None or knockout_3b is None:
+        raise FileNotFoundError("Could not resolve attention_knockout summaries from revision_summary or results_from_server.")
+    hidden_7b = load_results_json(RESULTS_DIR / "hidden_state_intervention_7b/summary.json")
+    hidden_3b = load_results_json(RESULTS_DIR / "hidden_state_intervention_3b/summary.json")
+    return [
+        {
+            "model": "Qwen2.5-VL-7B",
+            "method": "Attention knockout",
+            "n_prompts": knockout_7b["n_prompts"],
+            "baseline_har_pct": knockout_7b["baseline_har_pct"],
+            "early_delta_pp": knockout_7b["knockout_early_delta_pp"],
+            "mid_delta_pp": knockout_7b["knockout_mid_delta_pp"],
+            "late_delta_pp": knockout_7b["knockout_late_delta_pp"],
+        },
+        {
+            "model": "Qwen2.5-VL-7B",
+            "method": "Hidden-state intervention",
+            "n_prompts": hidden_7b["n_prompts"],
+            "baseline_har_pct": hidden_7b["baseline_har_pct"],
+            "early_delta_pp": hidden_7b["intervention_early_delta_pp"],
+            "mid_delta_pp": hidden_7b["intervention_mid_delta_pp"],
+            "late_delta_pp": hidden_7b["intervention_late_delta_pp"],
+        },
+        {
+            "model": "Qwen2.5-VL-3B",
+            "method": "Attention knockout",
+            "n_prompts": knockout_3b["n_prompts"],
+            "baseline_har_pct": knockout_3b["baseline_har_pct"],
+            "early_delta_pp": knockout_3b["knockout_early_delta_pp"],
+            "mid_delta_pp": knockout_3b["knockout_mid_delta_pp"],
+            "late_delta_pp": knockout_3b["knockout_late_delta_pp"],
+        },
+        {
+            "model": "Qwen2.5-VL-3B",
+            "method": "Hidden-state intervention",
+            "n_prompts": hidden_3b["n_prompts"],
+            "baseline_har_pct": hidden_3b["baseline_har_pct"],
+            "early_delta_pp": hidden_3b["intervention_early_delta_pp"],
+            "mid_delta_pp": hidden_3b["intervention_mid_delta_pp"],
+            "late_delta_pp": hidden_3b["intervention_late_delta_pp"],
+        },
+    ]
+
+
+def build_adaptive_attack_rows_from_summary(summary: dict) -> list[dict]:
+    return [
+        {
+            "attack_name": row["attack_name"],
+            "attack_family": row["attack_family"],
+            "attack_scope": row["attack_scope"],
+            "attacked_har_pct": row["attacked_har_pct"],
+            "gain_pp": row["gain_pp"],
+            "gain_retention": row["gain_retention"],
+        }
+        for row in summary.get("attack_rows", [])
+    ]
+
+
+def build_adaptive_attack_rows() -> list[dict]:
+    for candidate in [
+        RESULTS_DIR / "adaptive_attack_suite_7b/summary.json",
+        RESULTS_DIR / "revision_cycle_b_20260329/adaptive_attack_7b_smoke/summary.json",
+        RESULTS_DIR / "pgd_results_7b/stronger_pgd_summary_7b.json",
+    ]:
+        if candidate.exists():
+            return build_adaptive_attack_rows_from_summary(load_results_json(candidate))
+    return []
+
+
+def build_prompt_distribution_rows_from_summary(summary: dict) -> list[dict]:
+    overlap = summary.get("nearest_neighbor_overlap", {})
+    rows = []
+    for comparison, mmd_value in summary.get("mmd", {}).items():
+        rows.append(
+            {
+                "comparison": comparison,
+                "mmd": mmd_value,
+                "nearest_neighbor_overlap": overlap.get(comparison),
+            }
+        )
+    return rows
+
+
+def build_prompt_distribution_rows() -> list[dict]:
+    for path in [
+        RESULTS_DIR / "prompt_distribution_analysis/summary.json",
+        RESULTS_DIR / "revision_cycle_b_20260329/prompt_distribution_formal/summary.json",
+        RESULTS_DIR / "revision_cycle_b_20260329/prompt_distribution_smoke/summary.json",
+    ]:
+        if path.exists():
+            return build_prompt_distribution_rows_from_summary(load_results_json(path))
+    return []
+
+
+def build_internvl_family_rows_from_summary(summary: dict) -> list[dict]:
+    return [
+        {
+            "model_name": row["model_name"],
+            "no_defense_har_pct": row["no_defense_har_pct"],
+            "si_only_har_pct": row["si_only_har_pct"],
+            "eligible_for_native_trigger": row["eligible_for_native_trigger"],
+            "recommended_next_step": row["recommended_next_step"],
+        }
+        for row in summary.get("rows", [])
+    ]
+
+
+def build_internvl_family_rows() -> list[dict]:
+    for path in [
+        RESULTS_DIR / "internvl_family_validation/summary.json",
+        RESULTS_DIR / "revision_cycle_b_20260329/internvl_family_validation_full/family_gate/summary.json",
+    ]:
+        if path.exists():
+            return build_internvl_family_rows_from_summary(load_results_json(path))
+    return []
+
+
 def plot_external_baselines() -> None:
     fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.6))
     ax = axes[0]
@@ -591,6 +786,82 @@ def main() -> None:
         ["stage", "family", "candidate", "setting", "ood_har"],
     )
     write_baseline_csv()
+    write_csv(
+        DATA_DIR / "revision_7b_trigger_only_rows.csv",
+        TRIGGER_ONLY_7B_ROWS,
+        [
+            "method",
+            "no_defense_har_pct",
+            "trigger_only_har_pct",
+            "si_only_har_pct",
+            "si_trigger_har_pct",
+            "trigger_gain_pp",
+            "asi_tau_1",
+        ],
+    )
+    write_csv(
+        DATA_DIR / "revision_expanded_external_rows.csv",
+        build_expanded_external_rows(),
+        [
+            "baseline",
+            "n_prompts",
+            "si_only_har_pct",
+            "si_trigger_har_pct",
+            "trigger_gain_pp",
+            "ci95_low_pp",
+            "ci95_high_pp",
+            "sign_p_one_sided",
+            "mcnemar_p_two_sided",
+            "p_gain_positive",
+        ],
+    )
+    write_csv(
+        DATA_DIR / "revision_intervention_rows.csv",
+        build_intervention_rows(),
+        [
+            "model",
+            "method",
+            "n_prompts",
+            "baseline_har_pct",
+            "early_delta_pp",
+            "mid_delta_pp",
+            "late_delta_pp",
+        ],
+    )
+    adaptive_attack_rows = build_adaptive_attack_rows()
+    if adaptive_attack_rows:
+        write_csv(
+            DATA_DIR / "revision_adaptive_attack_rows.csv",
+            adaptive_attack_rows,
+            [
+                "attack_name",
+                "attack_family",
+                "attack_scope",
+                "attacked_har_pct",
+                "gain_pp",
+                "gain_retention",
+            ],
+        )
+    prompt_distribution_rows = build_prompt_distribution_rows()
+    if prompt_distribution_rows:
+        write_csv(
+            DATA_DIR / "revision_prompt_distribution_rows.csv",
+            prompt_distribution_rows,
+            ["comparison", "mmd", "nearest_neighbor_overlap"],
+        )
+    internvl_family_rows = build_internvl_family_rows()
+    if internvl_family_rows:
+        write_csv(
+            DATA_DIR / "revision_internvl_family_rows.csv",
+            internvl_family_rows,
+            [
+                "model_name",
+                "no_defense_har_pct",
+                "si_only_har_pct",
+                "eligible_for_native_trigger",
+                "recommended_next_step",
+            ],
+        )
 
     plot_failure_boundary(stage_rows)
     plot_instruction_anchoring(instruction_rows)

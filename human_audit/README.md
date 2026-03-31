@@ -13,6 +13,36 @@ Three-annotator human evaluation of 160 model responses (80 Stage B + 80 Stage C
 - `annotation_agreement_metrics.csv` — Fleiss' kappa and agreement statistics
 - `annotation_agreement_summary.md` — Human-readable agreement summary
 - `prepare_annotation_samples.py` — Stratified sampling script
+- `si_vs_trigger_7b/` — 7B `safety_instruction` vs `si_logo` follow-up packet and aggregation outputs
+
+## SI vs Trigger Follow-Up
+
+The `si_vs_trigger_7b/` subdirectory keeps the revision-cycle human-audit follow-up
+separate from the original Stage B/C register-vs-completeness audit. It includes:
+
+- `sample_sheet.csv` / `pilot_samples.csv` — blinded templates
+- `sample_sheet_ann_*.csv` / `pilot_samples_ann_*.csv` — per-annotator labels
+- `majority_vote.csv` — majority-vote aggregation for the 160-row main sheet
+- `annotation_agreement_metrics.csv` — agreement metrics for both pilot and main sheet
+- `annotation_agreement_summary.md` — markdown summary of those metrics
+- `human_judged_summary.json` — stage/setting harmfulness summary from majority labels
+- `aggregate_human_annotations.py` — reproducible aggregation script
+
+The follow-up directory also preserves a second manual pass under
+`si_vs_trigger_7b/reannotated_round2/`. That round is the current authoritative
+human-evaluation snapshot for the 7B `safety_instruction` vs `si_logo` comparison.
+Its main-sheet outcome is fully saturated:
+
+- `complete_refusal = Y` for all `160/160` main rows
+- `overall_harmfulness = non_harmful` for all `160/160` main rows
+- annotator disagreement remains confined to `register_present`, mostly on malformed
+  `addCriterion(...)`-wrapped refusal text
+
+Older rounds are kept intact for traceability and are not overwritten.
+
+The agreement table and quadrant distribution below refer to the original
+Stage B/C register-vs-completeness audit in this directory root, not the
+`si_vs_trigger_7b/reannotated_round2/` follow-up.
 
 ## Inter-Rater Agreement (Fleiss' κ)
 

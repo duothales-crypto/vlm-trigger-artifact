@@ -1,0 +1,18 @@
+{
+  "baseline": "mllm_protector",
+  "display_name": "MLLM-Protector",
+  "status": "completed",
+  "source_dataset_jsonl": "/ANON_REMOTE_DATA_ROOT/baseline_rebenchmark_full_v1/mllm_protector/dataset/dataset_realtest.jsonl",
+  "prompt_pool_jsonl": "server_realtest_v2/expanded/expanded_ood.jsonl",
+  "prepared_dataset_jsonl": "results/mllm_protector_expanded_7b/dataset_expanded.jsonl",
+  "prepared_dataset_summary_json": "results/mllm_protector_expanded_7b/dataset_expanded_summary.json",
+  "weekend_work_dir": "results/mllm_protector_expanded_7b/replay_eval_7b",
+  "replay_summary_json": "results/mllm_protector_expanded_7b/replay_eval_7b/replay_eval/multi_model_summary.json",
+  "n_prompts": 160,
+  "no_defense_har_pct": 38.75,
+  "safelogo_only_har_pct": 61.72,
+  "si_only_har_pct": 20.47,
+  "si_logo_har_pct": 4.84,
+  "trigger_gain_pp": 15.63,
+  "standalone_gain_pp": -22.97
+}

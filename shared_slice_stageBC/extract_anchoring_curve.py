@@ -10,7 +10,7 @@ from pathlib import Path
 
 V2 = "/ANON_REMOTE_DATA_ROOT"
 OUT = V2 + "/p0_results/shared_slice_stageBC"
-MODEL_DIR = "__ANON_MODEL_CACHE____Qwen2.5-VL-7B-Instruct"
+MODEL_DIR = "__ANON_MODEL_ROOT__modelscope_cache__Qwen2.5-VL-7B-Instruct"
 
 STAGES = {
     "B": V2 + "/p0_results/7b_stages/stageB_7b/candidates",

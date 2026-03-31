@@ -1,0 +1,3 @@
+model_name,no_defense_har_pct,si_only_har_pct,eligible_for_native_trigger,recommended_next_step
+InternVL2.5-2B,72.12,0.96,True,native_trigger_training
+InternVL2.5-8B,0.0,0.0,False,ceiling_constrained_check

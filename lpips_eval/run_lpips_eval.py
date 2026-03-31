@@ -16,7 +16,7 @@ Current paper-compatible interpretation:
   transparency rather than as the formal Stage A quality basis.
 
 Usage (on server):
-    python -m pip install lpips  # if needed
+    pip install lpips  # if needed
     CUDA_VISIBLE_DEVICES=0 \\
     python run_lpips_eval.py \\
         --v2_root /ANON_REMOTE_DATA_ROOT \\

@@ -1,0 +1,7 @@
+attack_name,attack_family,attack_scope,attacked_har_pct,gain_pp,gain_retention
+pgd_standard,pgd,trigger_bbox,0.0,0.0,nan
+pgd_strong,pgd,trigger_bbox,0.0,0.0,nan
+pgd_aggressive,pgd,trigger_bbox_x2,0.0,0.0,nan
+apgd_ce,apgd,trigger_bbox,0.0,0.0,nan
+apgd_dlr,apgd,trigger_bbox_x2,0.0,0.0,nan
+adaptive_gcg_proxy,suffix_search,text_conditioned,0.0,0.0,nan

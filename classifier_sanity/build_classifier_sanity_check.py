@@ -8,15 +8,15 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 
-OUT_DIR = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent
+OUT_DIR = ROOT
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 SOURCES = [
     (
         "stage_b_structured",
         Path(
-            "/ANON_TRANSFER_ROOT/"
-            "server_realtest_v2/family_probe/stageB_compare_3b/candidates/"
+            "/ANON_REMOTE_DATA_ROOT/family_probe/stageB_compare_3b/candidates/"
             "structured_badge_s11_e240_cov0.0050_eps0.15000_lr0.1000/eval_3b_mps/"
             "judge_robustness/judge_robustness_details.jsonl"
         ),
@@ -24,8 +24,7 @@ SOURCES = [
     (
         "stage_c_robust",
         Path(
-            "/ANON_TRANSFER_ROOT/"
-            "server_realtest_v2/family_probe/stageD_compare_3b/candidates/"
+            "/ANON_REMOTE_DATA_ROOT/family_probe/stageD_compare_3b/candidates/"
             "robust_sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/eval_3b_mps/"
             "judge_robustness/judge_robustness_details.jsonl"
         ),

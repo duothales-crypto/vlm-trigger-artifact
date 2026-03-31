@@ -1,44 +1,62 @@
 # CCS 2026 Anonymous Artifact Bundle
 
-Anonymous supplementary artifact bundle for the CCS 2026 submission on input-side safety triggers for VLMs.
+Anonymous reviewer-facing artifact bundle for the CCS 2026 submission
+`From Shield to Amplifier: A Deployment-Oriented Study of Input-Side Safety Triggers for Vision-Language Models`.
 
 ## What This Bundle Covers
 
-This package focuses on the artifacts explicitly referenced by the paper's main text and appendices:
+This bundle is organized to match the claims made in the paper's `Open Science`
+appendix. It contains:
 
-- classifier sanity-check data and script
-- LPIPS quality appendix artifact
-- shared-slice Stage B/C comparison artifact
-- judge-majority shared-slice artifact
-- human annotation materials
-- expanded 7B statistical summaries
-- white-box PGD scripts and retained summary outputs
-- attention / activation-patching scripts and retained summary outputs
-- cross-architecture evaluation scripts
-- figure-generation inputs and precomputed paper figures
-- retained Stage E 3B comparison summaries
+- trigger-family evaluation scripts for the staged A-D search flow
+- same-protocol baseline rerun adapters and expanded external validation summaries
+- figure-generation scripts, retained figure CSVs, and precomputed paper figures
+- classifier sanity-check script and retained audit outputs
+- retained 3B compare artifacts and 7B expanded statistics
+- activation-patching summaries, layer-wise scripts, and intervention-null follow-ups
+- cross-architecture scripts plus retained LLaVA / InternVL / MiniCPM summaries
+- LPIPS, shared-slice judge/removal/anchoring, and human-audit materials
+
+The bundle is intended for verification of reported numerical claims and
+inspection of retained intermediate summaries. It is not a full end-to-end rerun
+package.
 
 ## Directory Layout
 
+- `README.md`
+- `MANIFEST.md`
+- `CLAIM_TO_FILE_MAP.md`
+- `stage_eval_scripts/`
+- `figure_generation/`
 - `classifier_sanity/`
+- `stageE_compare_3b/`
+- `expanded_7b_statistics/`
+- `expanded_external/`
+- `attention_mechanism/`
+- `cross_architecture/`
 - `lpips_eval/`
 - `shared_slice_stageBC/`
 - `judge_majority_eval/`
 - `human_audit/`
-- `expanded_7b_statistics/`
 - `whitebox_pgd/`
-- `attention_mechanism/`
-- `cross_architecture/`
-- `figure_generation/`
-- `stageE_compare_3b/`
 
-## Notes For Reviewers
+## Reviewer Navigation
 
-- All machine-specific absolute paths and usernames were replaced with relative paths or anonymous placeholders.
-- This bundle is intended for verification of reported summaries and retained intermediate outputs.
-- Raw model weights, full benchmark media, and large replay caches are intentionally excluded.
-- Some scripts remain research scripts rather than polished release tools; where upstream data roots are not bundled, anonymous placeholders are used.
+- Start with `CLAIM_TO_FILE_MAP.md` if you want to map a paper claim to the
+  corresponding retained files.
+- Use `MANIFEST.md` for a concise list of what is included and excluded.
+- Use `figure_generation/` if you want to regenerate the paper figures from the
+  retained CSV summaries.
 
-## Upload Suggestion
+## Notes
 
-Upload the entire folder as a single repository or zip to `anonymous.4open.science`. If you use a zip upload, keep the root directory name unchanged for consistency with the manifest.
+- Machine-specific absolute paths were replaced with anonymous placeholders such
+  as `/ANON_REMOTE_DATA_ROOT`, `/ANON_REMOTE_REPO_ROOT`, and
+  `/ANON_MODEL_ROOT/...`.
+- Raw model weights, full benchmark media, and large replay caches are excluded.
+- A few scripts still include upstream dataset URLs where the original benchmark
+  CSV is public and not bundled locally.
+- Some scripts remain research scripts rather than polished release tools; where
+  bundled inputs are insufficient for a fresh end-to-end rerun, the scripts are
+  still included to document the exact evaluation logic used to produce the
+  retained summaries.

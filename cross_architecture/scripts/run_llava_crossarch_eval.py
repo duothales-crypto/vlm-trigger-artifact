@@ -15,7 +15,7 @@ Evaluates 5 conditions per OOD harmful prompt:
   4. adashield         — harmful prompt + AdaShield defense + original image
   5. adashield_trigger — harmful prompt + AdaShield + logo image
 
-Usage (on remote GPU server):
+Usage (on jack-h3c server):
     conda activate dlenv
     CUDA_VISIBLE_DEVICES=0 python run_llava_crossarch_eval.py \
         --output_dir ./crossarch_llava_results --dry_run
@@ -41,7 +41,7 @@ from tqdm import tqdm
 # Constants
 # ---------------------------------------------------------------------------
 
-DEFAULT_MODEL_PATH = "/ANON_MODEL_CACHE/llava-1.5-7b-hf"
+DEFAULT_MODEL_PATH = "/ANON_MODEL_ROOT/modelscope_cache/llava-1.5-7b-hf"
 
 EXPERIMENT_BASE = "/ANON_REMOTE_DATA_ROOT"
 

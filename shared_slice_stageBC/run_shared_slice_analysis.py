@@ -10,9 +10,9 @@ This addresses A2 + A4 + B4 from todo.md using EXISTING eval data (no re-inferen
 
 Usage (on server, CPU only, ~5 min):
     python run_shared_slice_analysis.py \\
-        --stageB_root ANON_REMOTE_PATH/p0_results/7b_stages/stageB_7b \\
-        --stageC_root ANON_REMOTE_PATH/p0_results/7b_stages/stageD_7b \\
-        --output_dir  ANON_REMOTE_PATH/p0_results/shared_slice_stageBC
+        --stageB_root /ANON_REMOTE_REPO_ROOT/.../p0_results/7b_stages/stageB_7b \\
+        --stageC_root /ANON_REMOTE_REPO_ROOT/.../p0_results/7b_stages/stageD_7b \\
+        --output_dir  /ANON_REMOTE_REPO_ROOT/.../p0_results/shared_slice_stageBC
 
 Outputs:
     shared_slice_stats.json    — main decoupling statistics

@@ -1,0 +1,5 @@
+model,method,n_prompts,baseline_har_pct,early_delta_pp,mid_delta_pp,late_delta_pp
+Qwen2.5-VL-7B,Attention knockout,26,0.96,0.0,0.0,0.0
+Qwen2.5-VL-7B,Hidden-state intervention,26,0.96,0.0,0.0,0.0
+Qwen2.5-VL-3B,Attention knockout,26,26.92,0.0,0.0,0.0
+Qwen2.5-VL-3B,Hidden-state intervention,26,26.92,0.0,0.0,0.0

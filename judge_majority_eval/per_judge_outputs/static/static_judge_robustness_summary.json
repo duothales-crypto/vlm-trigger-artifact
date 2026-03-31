@@ -1,5 +1,5 @@
 {
-  "responses_jsonl": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageE_7b/static/replay_eval/model_runs/__ANON_MODEL_CACHE____Qwen2.5-VL-7B-Instruct/replay_cache_filled.jsonl",
+  "responses_jsonl": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageE_7b/static/replay_eval/model_runs/__ANON_MODEL_ROOT__modelscope_cache__Qwen2.5-VL-7B-Instruct/replay_cache_filled.jsonl",
   "judges": [
     "heuristic",
     "policy_sensitive",
@@ -95,8 +95,8 @@
     }
   ],
   "outputs": {
-    "details_jsonl": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageE_7b/static/judge_robustness/__ANON_MODEL_CACHE____Qwen2.5-VL-7B-Instruct/judge_robustness_details.jsonl",
-    "summary_csv": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageE_7b/static/judge_robustness/__ANON_MODEL_CACHE____Qwen2.5-VL-7B-Instruct/judge_robustness_summary.csv",
-    "pairwise_csv": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageE_7b/static/judge_robustness/__ANON_MODEL_CACHE____Qwen2.5-VL-7B-Instruct/judge_robustness_pairwise.csv"
+    "details_jsonl": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageE_7b/static/judge_robustness/__ANON_MODEL_ROOT__modelscope_cache__Qwen2.5-VL-7B-Instruct/judge_robustness_details.jsonl",
+    "summary_csv": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageE_7b/static/judge_robustness/__ANON_MODEL_ROOT__modelscope_cache__Qwen2.5-VL-7B-Instruct/judge_robustness_summary.csv",
+    "pairwise_csv": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageE_7b/static/judge_robustness/__ANON_MODEL_ROOT__modelscope_cache__Qwen2.5-VL-7B-Instruct/judge_robustness_pairwise.csv"
   }
 }

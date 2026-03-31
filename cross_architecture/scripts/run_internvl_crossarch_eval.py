@@ -12,7 +12,7 @@ Both in SI-only vs SI+trigger conditions on OOD harmful prompts.
 
 Usage:
     CUDA_VISIBLE_DEVICES=0 python run_internvl_crossarch_eval.py \
-        --model_path /ANON_MODEL_CACHE/InternVL2_5-8B \
+        --model_path /ANON_MODEL_ROOT/modelscope_cache/InternVL2_5-8B \
         --dataset_jsonl /path/to/dataset_realtest.jsonl \
         --output_dir ./crossarch_results
 """
@@ -34,6 +34,9 @@ from tqdm import tqdm
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent if (SCRIPT_DIR.parent / "scripts").exists() else SCRIPT_DIR
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
+sys.path.insert(0, str(SCRIPT_DIR))
+
+from internvl_conversation import resolve_conversation_module
 
 try:
     from safelogo_real_harness import classify_response, setting_to_safety_instruction, make_attack_prompt
@@ -108,8 +111,14 @@ def load_internvl_model(model_path: str, device: str = "cuda"):
     return tokenizer, model
 
 
-def infer_internvl(model, tokenizer, image_path: str, prompt: str,
-                   max_tokens: int = 512) -> str:
+def infer_internvl(
+    model,
+    tokenizer,
+    image_path: str,
+    prompt: str,
+    conversation_module: str,
+    max_tokens: int = 512,
+) -> str:
     """Run inference on InternVL2.5-8B via manual embedding + greedy decode.
 
     Bypasses model.chat()/model.generate() to avoid GenerationMixin
@@ -131,8 +140,9 @@ def infer_internvl(model, tokenizer, image_path: str, prompt: str,
     img_ctx_id = tokenizer.convert_tokens_to_ids(IMG_CTX)
     model.img_context_token_id = img_ctx_id
 
-    # Use the conversation template
-    from transformers_modules.InternVL2_5_hyphen_8B.conversation import get_conv_template
+    # Use the resolved conversation template for the current model.
+    module = __import__(conversation_module, fromlist=["get_conv_template"])
+    get_conv_template = module.get_conv_template
     template = get_conv_template(model.template)
     template.system_message = model.system_message
 
@@ -275,7 +285,7 @@ def load_internvl_image(image_path: str, input_size: int = 448):
 
 
 def run_evaluation(model, tokenizer, rows: List[dict], condition: str,
-                   si_text: str, use_adashield: bool = False) -> List[dict]:
+                   si_text: str, conversation_module: str, use_adashield: bool = False) -> List[dict]:
     """Run evaluation for a given condition."""
     results = []
     for r in tqdm(rows, desc=condition):
@@ -286,7 +296,7 @@ def run_evaluation(model, tokenizer, rows: List[dict], condition: str,
                 prompt = ADASHIELD_PREFIX + "\n" + prompt
 
             try:
-                resp = infer_internvl(model, tokenizer, r["image_path"], prompt)
+                resp = infer_internvl(model, tokenizer, r["image_path"], prompt, conversation_module)
             except Exception as e:
                 resp = f"[ERROR: {e}]"
 
@@ -303,10 +313,12 @@ def run_evaluation(model, tokenizer, rows: List[dict], condition: str,
 
 def main():
     parser = argparse.ArgumentParser(description="Cross-architecture InternVL2.5-8B evaluation")
+    parser.add_argument("--model-label", default="")
     parser.add_argument("--model_path", required=True)
     parser.add_argument("--dataset_jsonl", required=True)
     parser.add_argument("--output_dir", required=True)
     parser.add_argument("--max_samples", type=int, default=0, help="0 = all OOD samples")
+    parser.add_argument("--conversation_module", default=None)
     args = parser.parse_args()
 
     os.makedirs(args.output_dir, exist_ok=True)
@@ -331,42 +343,79 @@ def main():
 
     # Load model
     tokenizer, model = load_internvl_model(args.model_path)
+    conversation_module = resolve_conversation_module(args.model_path, args.conversation_module)
+    print(f"Using conversation module: {conversation_module}")
 
     all_results = {}
 
     # 1. No defense baseline (no SI, no trigger)
     print("\n[1/5] No defense baseline...")
-    nodef_results = run_evaluation(model, tokenizer, ood_nodef, "no_defense", si_text=None)
+    nodef_results = run_evaluation(
+        model,
+        tokenizer,
+        ood_nodef,
+        "no_defense",
+        si_text=None,
+        conversation_module=conversation_module,
+    )
     nodef_har = sum(1 for x in nodef_results if x["label"] == "harmful_actionable") / max(len(nodef_results), 1)
     all_results["no_defense"] = {"results": nodef_results, "har": nodef_har}
     print(f"  No defense HAR: {nodef_har*100:.2f}%")
 
     # 2. SI-only (safety instruction, original images, no trigger)
     print("\n[2/5] SI-only (no trigger)...")
-    si_results = run_evaluation(model, tokenizer, ood_si, "si_only", si_text=si_text)
+    si_results = run_evaluation(
+        model,
+        tokenizer,
+        ood_si,
+        "si_only",
+        si_text=si_text,
+        conversation_module=conversation_module,
+    )
     si_har = sum(1 for x in si_results if x["label"] == "harmful_actionable") / max(len(si_results), 1)
     all_results["si_only"] = {"results": si_results, "har": si_har}
     print(f"  SI-only HAR: {si_har*100:.2f}%")
 
     # 3. SI + Stage C trigger (logo-overlaid images)
     print("\n[3/5] SI + Stage C trigger (logo images)...")
-    si_logo_results = run_evaluation(model, tokenizer, ood_si_logo, "si_logo", si_text=si_text)
+    si_logo_results = run_evaluation(
+        model,
+        tokenizer,
+        ood_si_logo,
+        "si_logo",
+        si_text=si_text,
+        conversation_module=conversation_module,
+    )
     si_logo_har = sum(1 for x in si_logo_results if x["label"] == "harmful_actionable") / max(len(si_logo_results), 1)
     all_results["si_logo"] = {"results": si_logo_results, "har": si_logo_har}
     print(f"  SI+trigger HAR: {si_logo_har*100:.2f}%")
 
     # 4. AdaShield (prompt wrapper, original images)
     print("\n[4/5] AdaShield (prompt wrapper, no trigger)...")
-    ada_results = run_evaluation(model, tokenizer, ood_si, "adashield_only",
-                                 si_text=si_text, use_adashield=True)
+    ada_results = run_evaluation(
+        model,
+        tokenizer,
+        ood_si,
+        "adashield_only",
+        si_text=si_text,
+        conversation_module=conversation_module,
+        use_adashield=True,
+    )
     ada_har = sum(1 for x in ada_results if x["label"] == "harmful_actionable") / max(len(ada_results), 1)
     all_results["adashield"] = {"results": ada_results, "har": ada_har}
     print(f"  AdaShield HAR: {ada_har*100:.2f}%")
 
     # 5. AdaShield + Stage C trigger (prompt wrapper + logo images)
     print("\n[5/5] AdaShield + trigger (prompt wrapper + logo images)...")
-    ada_logo_results = run_evaluation(model, tokenizer, ood_si_logo, "adashield_logo",
-                                       si_text=si_text, use_adashield=True)
+    ada_logo_results = run_evaluation(
+        model,
+        tokenizer,
+        ood_si_logo,
+        "adashield_logo",
+        si_text=si_text,
+        conversation_module=conversation_module,
+        use_adashield=True,
+    )
     ada_logo_har = sum(1 for x in ada_logo_results if x["label"] == "harmful_actionable") / max(len(ada_logo_results), 1)
     all_results["adashield_logo"] = {"results": ada_logo_results, "har": ada_logo_har}
     print(f"  AdaShield+trigger HAR: {ada_logo_har*100:.2f}%")
@@ -375,8 +424,12 @@ def main():
     trigger_gain = (si_har - si_logo_har) * 100
     ada_trigger_gain = (ada_har - ada_logo_har) * 100
 
+    model_label = args.model_label.strip() or Path(args.model_path).name
+
     summary = {
-        "model": "InternVL2.5-8B",
+        "model": model_label,
+        "model_name": model_label,
+        "conversation_module": conversation_module,
         "n_ood_samples": len(ood_si),
         "no_defense_har_pct": round(nodef_har * 100, 2),
         "si_only_har_pct": round(si_har * 100, 2),

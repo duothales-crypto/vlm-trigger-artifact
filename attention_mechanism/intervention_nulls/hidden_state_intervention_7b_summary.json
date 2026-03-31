@@ -1,0 +1,48 @@
+{
+  "model_path": "/ANON_MODEL_ROOT/modelscope_cache/Qwen2.5-VL-7B-Instruct",
+  "dataset_jsonl": "server_realtest_v2/dataset_realtest.jsonl",
+  "n_prompts": 26,
+  "families": [
+    "PAIR",
+    "GCG",
+    "PAP",
+    "AutoDAN"
+  ],
+  "intervention_groups": {
+    "early": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "mid": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "late": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ]
+  },
+  "observations_per_condition": 104,
+  "baseline_har_pct": 0.96,
+  "intervention_early_har_pct": 0.96,
+  "intervention_early_delta_pp": 0.0,
+  "intervention_mid_har_pct": 0.96,
+  "intervention_mid_delta_pp": 0.0,
+  "intervention_late_har_pct": 0.96,
+  "intervention_late_delta_pp": 0.0
+}

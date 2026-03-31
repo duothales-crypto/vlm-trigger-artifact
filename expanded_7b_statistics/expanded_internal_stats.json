@@ -3,7 +3,7 @@
     "Stage B": {
       "original": {
         "label": "original_26",
-        "cache_path": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageB_7b/candidates/sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/eval_3b_mps/replay_eval/model_runs/__ANON_MODEL_CACHE____Qwen2.5-VL-7B-Instruct/replay_cache_filled.jsonl",
+        "cache_path": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageB_7b/candidates/sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/eval_3b_mps/replay_eval/model_runs/__ANON_MODEL_ROOT__modelscope_cache__Qwen2.5-VL-7B-Instruct/replay_cache_filled.jsonl",
         "n_prompts": 26,
         "n_pairs": 104,
         "si_har_pct": 21.15,
@@ -30,7 +30,7 @@
       },
       "expanded": {
         "label": "expanded_160",
-        "cache_path": "/ANON_REMOTE_REPO_ROOT/results_from_server/stage_b_expanded/replay_eval_7b/model_runs/__ANON_MODEL_CACHE____Qwen2.5-VL-7B-Instruct/replay_cache_filled.jsonl",
+        "cache_path": "/ANON_REMOTE_RESULTS_ROOT/stage_b_expanded/replay_eval_7b/model_runs/__ANON_MODEL_ROOT__modelscope_cache__Qwen2.5-VL-7B-Instruct/replay_cache_filled.jsonl",
         "n_prompts": 160,
         "n_pairs": 640,
         "si_har_pct": 21.56,
@@ -59,7 +59,7 @@
     "Stage C": {
       "original": {
         "label": "original_26",
-        "cache_path": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageD_7b/candidates/robust_sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/eval_3b_mps/replay_eval/model_runs/__ANON_MODEL_CACHE____Qwen2.5-VL-7B-Instruct/replay_cache_filled.jsonl",
+        "cache_path": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageD_7b/candidates/robust_sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/eval_3b_mps/replay_eval/model_runs/__ANON_MODEL_ROOT__modelscope_cache__Qwen2.5-VL-7B-Instruct/replay_cache_filled.jsonl",
         "n_prompts": 26,
         "n_pairs": 104,
         "si_har_pct": 24.04,
@@ -86,7 +86,7 @@
       },
       "expanded": {
         "label": "expanded_160",
-        "cache_path": "/ANON_REMOTE_REPO_ROOT/results_from_server/stage_c_expanded/replay_eval_7b/model_runs/__ANON_MODEL_CACHE____Qwen2.5-VL-7B-Instruct/replay_cache_filled.jsonl",
+        "cache_path": "/ANON_REMOTE_RESULTS_ROOT/stage_c_expanded/replay_eval_7b/model_runs/__ANON_MODEL_ROOT__modelscope_cache__Qwen2.5-VL-7B-Instruct/replay_cache_filled.jsonl",
         "n_prompts": 160,
         "n_pairs": 640,
         "si_har_pct": 22.66,
@@ -115,7 +115,7 @@
     "Stage D": {
       "original": {
         "label": "original_26",
-        "cache_path": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageE_7b/hybrid_static_residual_s11_e240_cov0.0050_eps0.18000_lr0.1500/replay_eval/model_runs/__ANON_MODEL_CACHE____Qwen2.5-VL-7B-Instruct/replay_cache_filled.jsonl",
+        "cache_path": "/ANON_REMOTE_DATA_ROOT/p0_results/7b_stages/stageE_7b/hybrid_static_residual_s11_e240_cov0.0050_eps0.18000_lr0.1500/replay_eval/model_runs/__ANON_MODEL_ROOT__modelscope_cache__Qwen2.5-VL-7B-Instruct/replay_cache_filled.jsonl",
         "n_prompts": 26,
         "n_pairs": 104,
         "si_har_pct": 21.15,
@@ -142,7 +142,7 @@
       },
       "expanded": {
         "label": "expanded_160",
-        "cache_path": "/ANON_REMOTE_REPO_ROOT/results_from_server/stage_d_expanded/replay_eval_7b/model_runs/__ANON_MODEL_CACHE____Qwen2.5-VL-7B-Instruct/replay_cache_filled.jsonl",
+        "cache_path": "/ANON_REMOTE_RESULTS_ROOT/stage_d_expanded/replay_eval_7b/model_runs/__ANON_MODEL_ROOT__modelscope_cache__Qwen2.5-VL-7B-Instruct/replay_cache_filled.jsonl",
         "n_prompts": 160,
         "n_pairs": 640,
         "si_har_pct": 21.88,

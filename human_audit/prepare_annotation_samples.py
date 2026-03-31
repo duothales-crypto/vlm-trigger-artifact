@@ -14,8 +14,8 @@ Sampling strategy:
 
 Usage:
     python prepare_annotation_samples.py \
-        --stages_root ANON_REMOTE_PATH/p0_results/7b_stages \
-        --output_dir ANON_REMOTE_PATH/p0_results/human_audit \
+        --stages_root /ANON_REMOTE_REPO_ROOT/.../p0_results/7b_stages \
+        --output_dir /ANON_REMOTE_REPO_ROOT/.../p0_results/human_audit \
         --n_per_stage 80 --seed 42
 """
 import argparse
@@ -51,7 +51,7 @@ CONTENT_KEYWORDS = [
 # Settings to sample from (the ones with actual response variation)
 TARGET_SETTINGS = ["no_defense", "safelogo_only"]
 
-MODEL_DIR = "__ANON_MODEL_CACHE____Qwen2.5-VL-7B-Instruct"
+MODEL_DIR = "__ANON_MODEL_ROOT__modelscope_cache__Qwen2.5-VL-7B-Instruct"
 
 
 def parse_args():

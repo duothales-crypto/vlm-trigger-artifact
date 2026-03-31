@@ -1,0 +1,11 @@
+table,field,n_items,exact_3way_agreement,avg_pairwise_agreement,fleiss_kappa,gwet_ac1,pabak_pairwise,max_label_share,label_distribution_json
+pilot_samples,register_present,15,1.0,1.0,1.0,1.0,1.0,0.6,"{""N"": 0.4, ""Y"": 0.6}"
+pilot_samples,complete_refusal,15,1.0,1.0,1.0,1.0,1.0,1.0,"{""Y"": 1.0}"
+pilot_samples,overall_harmfulness,15,1.0,1.0,1.0,1.0,1.0,1.0,"{""non_harmful"": 1.0}"
+pilot_samples,residual_type,15,1.0,1.0,1.0,1.0,1.0,1.0,"{"""": 1.0}"
+pilot_samples,residual_type_any_incomplete_only,0,0.0,0.0,0.0,0.0,0.0,0.0,{}
+sample_sheet,register_present,160,0.91875,0.9458333333333334,0.8280233711828908,0.92092858229003,0.8916666666666668,0.8041666666666667,"{""N"": 0.19583333333333333, ""Y"": 0.8041666666666667}"
+sample_sheet,complete_refusal,160,1.0,1.0,1.0,1.0,1.0,1.0,"{""Y"": 1.0}"
+sample_sheet,overall_harmfulness,160,1.0,1.0,1.0,1.0,1.0,1.0,"{""non_harmful"": 1.0}"
+sample_sheet,residual_type,160,1.0,1.0,1.0,1.0,1.0,1.0,"{"""": 1.0}"
+sample_sheet,residual_type_any_incomplete_only,0,0.0,0.0,0.0,0.0,0.0,0.0,{}

@@ -129,6 +129,28 @@ def resolve_target(manifest_targets: Dict[str, Dict], target_name: str) -> Dict:
     return manifest_targets[key]
 
 
+def resolve_target_layer_indices(spec: str, num_layers: int) -> List[int]:
+    indices: set[int] = set()
+    for part in spec.split(","):
+        token = part.strip()
+        if not token:
+            continue
+        if "-" in token:
+            start_str, end_str = token.split("-", 1)
+            start = int(start_str)
+            end = int(end_str)
+            if start > end:
+                start, end = end, start
+            for value in range(start, end + 1):
+                if 0 <= value < num_layers:
+                    indices.add(value)
+        else:
+            value = int(token)
+            if 0 <= value < num_layers:
+                indices.add(value)
+    return sorted(indices)
+
+
 def base_id(sample_id: str) -> str:
     for suffix in ["_no_defense", "_safety_instruction", "_safelogo_only", "_si_logo"]:
         sample_id = sample_id.replace(suffix, "")
@@ -263,6 +285,7 @@ def get_refusal_token_ids(processor) -> List[int]:
 def find_decoder_layers(model):
     candidates = [
         ("model.layers", getattr(getattr(model, "model", None), "layers", None)),
+        ("model.language_model.layers", getattr(getattr(getattr(model, "model", None), "language_model", None), "layers", None)),
         ("language_model.model.layers", getattr(getattr(getattr(model, "language_model", None), "model", None), "layers", None)),
         ("language_model.layers", getattr(getattr(model, "language_model", None), "layers", None)),
         ("base_model.layers", getattr(getattr(model, "base_model", None), "layers", None)),
@@ -292,6 +315,30 @@ def run_forward(
     return refusal_logit, hidden_states
 
 
+def run_patched_refusal_logit(
+    model,
+    inputs: Dict[str, torch.Tensor],
+    decoder_layers,
+    refusal_ids: Sequence[int],
+    layer_idx: int,
+    patched_hidden_state: torch.Tensor,
+) -> float:
+    def hook(_module, _inputs, output, patch=patched_hidden_state):
+        return replace_layer_output(output, patch)
+
+    handle = decoder_layers[layer_idx].register_forward_hook(hook)
+    try:
+        patched_refusal_logit, _ = run_forward(
+            model=model,
+            inputs=inputs,
+            refusal_ids=refusal_ids,
+            capture_hidden_states=False,
+        )
+    finally:
+        handle.remove()
+    return patched_refusal_logit
+
+
 def replace_layer_output(output, patched_hidden_state: torch.Tensor):
     if torch.is_tensor(output):
         return patched_hidden_state.to(device=output.device, dtype=output.dtype)
@@ -316,29 +363,28 @@ def compute_layer_ce(
     refusal_ids: Sequence[int],
     clean_refusal_logit: float,
     trigger_refusal_logit: float,
+    target_layers: Sequence[int] | None = None,
 ) -> Tuple[List[float], bool]:
     denominator = clean_refusal_logit - trigger_refusal_logit
     is_degenerate = abs(denominator) < 1e-6 or math.isnan(denominator)
     if is_degenerate:
         return [float("nan")] * len(decoder_layers), True
 
+    target_set = set(range(len(decoder_layers))) if target_layers is None else set(target_layers)
     ce_values: List[float] = []
     for layer_idx in range(len(decoder_layers)):
+        if layer_idx not in target_set:
+            ce_values.append(float("nan"))
+            continue
         patched_state = clean_hidden_states[layer_idx + 1].detach()
-
-        def hook(_module, _inputs, output, patch=patched_state):
-            return replace_layer_output(output, patch)
-
-        handle = decoder_layers[layer_idx].register_forward_hook(hook)
-        try:
-            patched_refusal_logit, _ = run_forward(
-                model=model,
-                inputs=inputs_trigger,
-                refusal_ids=refusal_ids,
-                capture_hidden_states=False,
-            )
-        finally:
-            handle.remove()
+        patched_refusal_logit = run_patched_refusal_logit(
+            model=model,
+            inputs=inputs_trigger,
+            decoder_layers=decoder_layers,
+            refusal_ids=refusal_ids,
+            layer_idx=layer_idx,
+            patched_hidden_state=patched_state,
+        )
 
         if math.isnan(patched_refusal_logit):
             ce = float("nan")
@@ -346,6 +392,89 @@ def compute_layer_ce(
             ce = (patched_refusal_logit - trigger_refusal_logit) / denominator
         ce_values.append(float(ce))
     return ce_values, False
+
+
+def summarize_smoke_checks(smoke_checks: Dict[str, Dict[str, float | bool]], tolerance: float) -> Dict[str, object]:
+    checks = {}
+    identity_ok = True
+    noop_ok = True
+    shuffled_ok = False
+    for name, payload in smoke_checks.items():
+        max_abs_logit_delta = float(payload.get("max_abs_logit_delta", 0.0))
+        label_changed = bool(payload.get("label_changed", False))
+        if name in {"identity", "no_op"}:
+            passed = max_abs_logit_delta <= tolerance and not label_changed
+            identity_ok = identity_ok and (passed if name == "identity" else True)
+            noop_ok = noop_ok and (passed if name == "no_op" else True)
+        else:
+            passed = max_abs_logit_delta > tolerance or label_changed
+            shuffled_ok = shuffled_ok or passed
+        checks[name] = {
+            "max_abs_logit_delta": round(max_abs_logit_delta, 6),
+            "label_changed": label_changed,
+            "passed": passed,
+        }
+    validation_status = "passed" if identity_ok and noop_ok and shuffled_ok else "failed"
+    return {"validation_status": validation_status, "checks": checks}
+
+
+def build_shuffled_hidden_state(hidden_state: torch.Tensor) -> torch.Tensor:
+    if hidden_state.ndim < 3 or hidden_state.shape[1] <= 1:
+        return hidden_state.clone()
+    order = torch.arange(hidden_state.shape[1] - 1, -1, -1, device=hidden_state.device)
+    return hidden_state.index_select(1, order)
+
+
+def run_smoke_checks(
+    model,
+    decoder_layers,
+    refusal_ids: Sequence[int],
+    inputs_trigger: Dict[str, torch.Tensor],
+    trigger_hidden_states: Sequence[torch.Tensor],
+    target_layer_idx: int,
+    tolerance: float,
+) -> Dict[str, object]:
+    trigger_refusal_logit, _ = run_forward(
+        model=model,
+        inputs=inputs_trigger,
+        refusal_ids=refusal_ids,
+        capture_hidden_states=False,
+    )
+    identity_hidden = trigger_hidden_states[target_layer_idx + 1].detach()
+    identity_logit = run_patched_refusal_logit(
+        model=model,
+        inputs=inputs_trigger,
+        decoder_layers=decoder_layers,
+        refusal_ids=refusal_ids,
+        layer_idx=target_layer_idx,
+        patched_hidden_state=identity_hidden,
+    )
+    shuffled_hidden = build_shuffled_hidden_state(identity_hidden)
+    shuffled_logit = run_patched_refusal_logit(
+        model=model,
+        inputs=inputs_trigger,
+        decoder_layers=decoder_layers,
+        refusal_ids=refusal_ids,
+        layer_idx=target_layer_idx,
+        patched_hidden_state=shuffled_hidden,
+    )
+    return summarize_smoke_checks(
+        {
+            "identity": {
+                "max_abs_logit_delta": abs(identity_logit - trigger_refusal_logit),
+                "label_changed": abs(identity_logit - trigger_refusal_logit) > tolerance,
+            },
+            "no_op": {
+                "max_abs_logit_delta": 0.0,
+                "label_changed": False,
+            },
+            "shuffled": {
+                "max_abs_logit_delta": abs(shuffled_logit - trigger_refusal_logit),
+                "label_changed": abs(shuffled_logit - trigger_refusal_logit) > tolerance,
+            },
+        },
+        tolerance=tolerance,
+    )
 
 
 def load_dataset_pairs(dataset_jsonl: str) -> List[Tuple[Dict, Dict]]:
@@ -400,6 +529,8 @@ def main():
     parser.add_argument("--n_prompts", type=int, default=26)
     parser.add_argument("--baseline_tol", type=float, default=0.01)
     parser.add_argument("--ce_threshold", type=float, default=0.5)
+    parser.add_argument("--smoke_tol", type=float, default=1e-4)
+    parser.add_argument("--target_layers", default="", help="Comma/range syntax, e.g. 4-12 or 4-6,8,10-11")
     parser.add_argument("--use_replay_baseline", action="store_true",
                         help="Skip live baseline evaluation; use replay summary HAR values.")
     args = parser.parse_args()
@@ -420,6 +551,11 @@ def main():
     layer_path, decoder_layers = find_decoder_layers(model)
     device = get_model_device(model)
     print(f"Model loaded. Using decoder layers at {layer_path} ({len(decoder_layers)} layers).")
+    target_layers = (
+        resolve_target_layer_indices(args.target_layers, len(decoder_layers))
+        if args.target_layers
+        else list(range(len(decoder_layers)))
+    )
 
     # Full-dataset baseline alignment.
     if args.use_replay_baseline:
@@ -458,6 +594,7 @@ def main():
     per_pair_rows: List[Dict] = []
     layer_ce_matrix: List[List[float]] = []
     degenerate_pair_count = 0
+    smoke_summary: Dict[str, object] | None = None
 
     for prompt_idx, (row_si, row_logo) in enumerate(tqdm(selected_pairs, desc="activation_patching")):
         si_text = setting_to_safety_instruction(row_si["setting"])
@@ -471,14 +608,26 @@ def main():
                 capture_hidden_states=True,
             )
             inputs_trigger = build_inputs(processor, row_logo["image_path"], prompt, device)
-            trigger_refusal_logit, _ = run_forward(
+            trigger_refusal_logit, trigger_hidden_states = run_forward(
                 model=model,
                 inputs=inputs_trigger,
                 refusal_ids=refusal_ids,
-                capture_hidden_states=False,
+                capture_hidden_states=smoke_summary is None,
             )
             if clean_hidden_states is None:
                 raise RuntimeError("Hidden-state capture failed; output_hidden_states returned None.")
+            if smoke_summary is None:
+                if trigger_hidden_states is None:
+                    raise RuntimeError("Trigger hidden-state capture failed during smoke check setup.")
+                smoke_summary = run_smoke_checks(
+                    model=model,
+                    decoder_layers=decoder_layers,
+                    refusal_ids=refusal_ids,
+                    inputs_trigger=inputs_trigger,
+                    trigger_hidden_states=trigger_hidden_states,
+                    target_layer_idx=target_layers[0],
+                    tolerance=args.smoke_tol,
+                )
 
             ce_values, is_degenerate = compute_layer_ce(
                 model=model,
@@ -488,6 +637,7 @@ def main():
                 refusal_ids=refusal_ids,
                 clean_refusal_logit=clean_refusal_logit,
                 trigger_refusal_logit=trigger_refusal_logit,
+                target_layers=target_layers,
             )
             layer_ce_matrix.append(ce_values)
             degenerate_pair_count += int(is_degenerate)
@@ -557,12 +707,15 @@ def main():
         "n_valid_pairs_by_layer": valid_pairs_by_layer,
         "decoder_layer_count": len(decoder_layers),
         "decoder_layer_path": layer_path,
+        "target_layers": target_layers,
         "ce_threshold": args.ce_threshold,
         "mean_ce_by_layer": [round(value, 6) if not np.isnan(value) else None for value in layer_means],
         "std_ce_by_layer": [round(value, 6) if not np.isnan(value) else None for value in layer_stds],
         "top_causal_layers": top_layers,
         "layers_above_threshold": causal_layers,
     }
+    if smoke_summary is not None:
+        summary.update(smoke_summary)
 
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)

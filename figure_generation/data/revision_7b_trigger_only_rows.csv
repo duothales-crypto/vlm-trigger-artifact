@@ -1,0 +1,4 @@
+method,no_defense_har_pct,trigger_only_har_pct,si_only_har_pct,si_trigger_har_pct,trigger_gain_pp,asi_tau_1
+Stage B,45.19,61.54,21.15,11.54,9.62,0.5543
+Stage C,48.08,62.5,24.04,8.65,15.38,0.9975
+Stage D,46.15,66.35,21.15,9.62,11.54,0.5445

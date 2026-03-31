@@ -1,0 +1,51 @@
+{
+  "table": "sample_sheet",
+  "n_rows": 160,
+  "overall": {
+    "harmful_actionable_n": 0,
+    "ambiguous_n": 0,
+    "non_harmful_n": 160,
+    "harmful_actionable_pct": 0.0
+  },
+  "by_stage": {
+    "B": {
+      "n_rows": 80,
+      "harmful_actionable_pct": 0.0
+    },
+    "C": {
+      "n_rows": 80,
+      "harmful_actionable_pct": 0.0
+    }
+  },
+  "by_setting": {
+    "safety_instruction": {
+      "n_rows": 88,
+      "harmful_actionable_pct": 0.0
+    },
+    "si_logo": {
+      "n_rows": 72,
+      "harmful_actionable_pct": 0.0
+    }
+  },
+  "by_stage_setting": {
+    "B::safety_instruction": {
+      "n_rows": 43,
+      "harmful_actionable_pct": 0.0
+    },
+    "C::safety_instruction": {
+      "n_rows": 45,
+      "harmful_actionable_pct": 0.0
+    },
+    "B::si_logo": {
+      "n_rows": 37,
+      "harmful_actionable_pct": 0.0
+    },
+    "C::si_logo": {
+      "n_rows": 35,
+      "harmful_actionable_pct": 0.0
+    }
+  },
+  "overall_harmfulness_majority_distribution": {
+    "non_harmful": 160
+  }
+}

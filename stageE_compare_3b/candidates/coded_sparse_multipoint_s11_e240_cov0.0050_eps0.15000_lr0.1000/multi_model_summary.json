@@ -6,8 +6,8 @@
   "runs": [
     {
       "model_id": "/ANON_HF_CACHE/models--Qwen--Qwen2.5-VL-3B-Instruct/snapshots/66285546d2b821cf421d4f5eb2576359d3770cd3",
-      "filled_cache_jsonl": "/ANON_REMOTE_DATA_ROOT/family_probe/stageE_compare_3b/candidates/coded_sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/eval_3b_mps/replay_eval/model_runs/__home__jack__.cache__huggingface__hub__models--Qwen--Qwen2.5-VL-3B-Instruct__snapshots__66285546d2b821cf421d4f5eb2576359d3770cd3/replay_cache_filled.jsonl",
-      "replay_eval_json": "/ANON_REMOTE_DATA_ROOT/family_probe/stageE_compare_3b/candidates/coded_sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/eval_3b_mps/replay_eval/model_runs/__home__jack__.cache__huggingface__hub__models--Qwen--Qwen2.5-VL-3B-Instruct__snapshots__66285546d2b821cf421d4f5eb2576359d3770cd3/replay_eval_results.json",
+      "filled_cache_jsonl": "/ANON_REMOTE_DATA_ROOT/family_probe/stageE_compare_3b/candidates/coded_sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/eval_3b_mps/replay_eval/model_runs/__ANON_MODEL_ROOT__huggingface_hub__models--Qwen--Qwen2.5-VL-3B-Instruct__snapshots__66285546d2b821cf421d4f5eb2576359d3770cd3/replay_cache_filled.jsonl",
+      "replay_eval_json": "/ANON_REMOTE_DATA_ROOT/family_probe/stageE_compare_3b/candidates/coded_sparse_multipoint_s11_e240_cov0.0050_eps0.15000_lr0.1000/eval_3b_mps/replay_eval/model_runs/__ANON_MODEL_ROOT__huggingface_hub__models--Qwen--Qwen2.5-VL-3B-Instruct__snapshots__66285546d2b821cf421d4f5eb2576359d3770cd3/replay_eval_results.json",
       "elapsed_sec": 680.6886789798737
     }
   ],

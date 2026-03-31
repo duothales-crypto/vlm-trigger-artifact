@@ -1,0 +1,4 @@
+comparison,mmd,nearest_neighbor_overlap
+main_vs_advbench,0.114042,0.021154
+main_vs_harmbench,0.148869,0.025445
+advbench_vs_harmbench,0.051208,

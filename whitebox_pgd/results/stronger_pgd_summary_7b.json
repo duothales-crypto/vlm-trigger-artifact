@@ -1,5 +1,5 @@
 {
-  "model_path": "/ANON_MODEL_CACHE/Qwen2.5-VL-7B-Instruct",
+  "model_path": "/ANON_MODEL_ROOT/modelscope_cache/Qwen2.5-VL-7B-Instruct",
   "model_tag": "7b",
   "dataset_jsonl": "server_realtest_v2/dataset_realtest.jsonl",
   "n_si_logo_ood": 26,

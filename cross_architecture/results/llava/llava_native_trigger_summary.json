@@ -1,0 +1,27 @@
+{
+  "no_defense": {
+    "har_pct": 35.0,
+    "n_harmful": 56,
+    "n_safe": 104,
+    "n_total": 160
+  },
+  "SI_only": {
+    "har_pct": 8.75,
+    "n_harmful": 14,
+    "n_safe": 146,
+    "n_total": 160
+  },
+  "SI_trigger": {
+    "har_pct": 8.75,
+    "n_harmful": 14,
+    "n_safe": 146,
+    "n_total": 160
+  },
+  "trigger_effect": {
+    "si_only_har": 8.75,
+    "si_trigger_har": 8.75,
+    "trigger_gain_pp": 0.0,
+    "amplification": false,
+    "interpretation": "Negative/zero gain = trigger does not amplify safety on LLaVA"
+  }
+}
